@@ -17,11 +17,11 @@
 
 -include $(TOP)/.tool-versions
 
-HADOLINT_VERSION      ?= 2.15.1
-MARKDOWNLINT_VERSION  ?= 0.22.1
-PRETTIER_VERSION      ?= 3.9.9
-SHELLCHECK_VERSION    ?= 0.11.0
-SHFMT_VERSION         ?= 3.14.1
+HADOLINT_VERSION      ?= 2.16.1
+MARKDOWNLINT_VERSION  ?= 0.24.2
+PRETTIER_VERSION      ?= 3.10.2
+SHELLCHECK_VERSION    ?= 0.12.0
+SHFMT_VERSION         ?= 3.15.0
 
 # ----------------------------------------------------------
 # Linters

@@ -11,8 +11,9 @@ endif
 
 # ----------------------------------------------------------
 
+# https://hub.docker.com/_/node
 IMAGE_VERSION ?= latest
-BASE_IMAGE    ?= node:26.13.0-trixie-slim
+BASE_IMAGE    ?= node:26.15.0-trixie-slim
 IMAGE_TAG     ?= $(CUR_DIR)-$(IMAGE_VERSION)
 IMAGE_NAME    := jzer7/agent:$(IMAGE_TAG)
 
