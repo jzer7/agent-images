@@ -13,14 +13,19 @@ mkdir -p "${ASSETS_DIR}"
 
 # URL to installation scripts
 declare -A INSTALL_URLS=(
+    ["awscli"]="https://awscli.amazonaws.com/v2/install.sh"
+    ["bun"]="https://bun.sh/install"
     ["claude"]="https://claude.ai/install.sh"
     ["codex"]="https://chatgpt.com/codex/install.sh"
     ["copilot"]="https://gh.io/copilot-install"
     ["cursor"]="https://cursor.com/install"
     ["hermes"]="https://hermes-agent.nousresearch.com/install.sh"
     ["kilo"]="https://kilo.ai/cli/install"
+    ["maki"]="https://maki.sh/install.sh"
+    ["nono"]="https://nono.sh/install.sh"
     ["omp"]="https://omp.sh/install"
     ["openclaw"]="https://openclaw.ai/install.sh"
+    ["openshell"]="https://raw.githubusercontent.com/NVIDIA/OpenShell/main/install.sh"
     ["pi"]="https://pi.dev/install.sh"
     ["uv"]="https://astral.sh/uv/install.sh"
 )
