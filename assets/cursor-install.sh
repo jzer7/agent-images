@@ -38,13 +38,13 @@ case "${ARCH}" in
         ;;
 esac
 
-echo "Installing Cursor CLI 2026.12.10-bbb5732..."
+echo "Installing Cursor CLI 2026.12.15-99da7c2..."
 
 # Download into the versions folder first, so the move into place is atomic
-TEMP_EXTRACT_DIR="$HOME/.local/share/cursor-agent/versions/.tmp-2026.12.10-bbb5732-$(date +%s)"
+TEMP_EXTRACT_DIR="$HOME/.local/share/cursor-agent/versions/.tmp-2026.12.15-99da7c2-$(date +%s)"
 mkdir -p "${TEMP_EXTRACT_DIR}"
 
-DOWNLOAD_URL="https://downloads.cursor.com/lab/2026.12.10-bbb5732/${OS}/${ARCH}/agent-cli-package.tar.gz"
+DOWNLOAD_URL="https://downloads.cursor.com/lab/2026.12.15-99da7c2/${OS}/${ARCH}/agent-cli-package.tar.gz"
 
 cleanup() {
     command rm -rf "${TEMP_EXTRACT_DIR}"
@@ -62,7 +62,7 @@ else
     exit 1
 fi
 
-FINAL_DIR="$HOME/.local/share/cursor-agent/versions/2026.12.10-bbb5732"
+FINAL_DIR="$HOME/.local/share/cursor-agent/versions/2026.12.15-99da7c2"
 command rm -rf "${FINAL_DIR}"
 if ! mv "${TEMP_EXTRACT_DIR}" "${FINAL_DIR}"; then
     print_error "Failed to install package. Please check permissions."
@@ -73,8 +73,8 @@ fi
 mkdir -p ~/.local/bin
 command rm -f ~/.local/bin/agent ~/.local/bin/cursor-agent
 # agent is the primary command; cursor-agent is the legacy name
-ln -s ~/.local/share/cursor-agent/versions/2026.12.10-bbb5732/cursor-agent ~/.local/bin/agent
-ln -s ~/.local/share/cursor-agent/versions/2026.12.10-bbb5732/cursor-agent ~/.local/bin/cursor-agent
+ln -s ~/.local/share/cursor-agent/versions/2026.12.15-99da7c2/cursor-agent ~/.local/bin/agent
+ln -s ~/.local/share/cursor-agent/versions/2026.12.15-99da7c2/cursor-agent ~/.local/bin/cursor-agent
 
 if [ -n "${CURSOR_CONFIG_DIR//[[:space:]]/}" ]; then
   AGENT_HOST_SWITCH_RECORD="${CURSOR_CONFIG_DIR}/grok-switch.json"
@@ -89,7 +89,7 @@ if [ -e "${AGENT_HOST_SWITCH_RECORD}" ] || [ -L "${AGENT_HOST_SWITCH_RECORD}" ];
 fi
 
 if [[ ":${PATH}:" == *":${HOME}/.local/bin:"* ]]; then
-  echo "Cursor CLI 2026.12.10-bbb5732 installed. Run 'agent' to get started."
+  echo "Cursor CLI 2026.12.15-99da7c2 installed. Run 'agent' to get started."
 else
   case "$(basename "${SHELL:-}")" in
     bash) PATH_COMMAND="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.bashrc && source ~/.bashrc" ;;
@@ -97,6 +97,6 @@ else
     fish) PATH_COMMAND="mkdir -p ~/.config/fish && echo 'fish_add_path \$HOME/.local/bin' >> ~/.config/fish/config.fish && source ~/.config/fish/config.fish" ;;
     *)    PATH_COMMAND="export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
   esac
-  echo "Cursor CLI 2026.12.10-bbb5732 installed. Add ~/.local/bin to your PATH, then run 'agent':"
+  echo "Cursor CLI 2026.12.15-99da7c2 installed. Add ~/.local/bin to your PATH, then run 'agent':"
   echo "  ${PATH_COMMAND}"
 fi
