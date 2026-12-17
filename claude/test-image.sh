@@ -33,7 +33,7 @@ check_for_all_patterns() {
     local patterns=("$@")
 
     for pattern in "${patterns[@]}"; do
-        if ! printf '%s\n' "$output" | grep -Eq "$pattern"; then
+        if ! grep -Eq "$pattern" <<<"$output"; then
             error "Missing pattern '%s'" "$pattern"
             return 1
         fi
