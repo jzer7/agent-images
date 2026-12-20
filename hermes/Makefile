@@ -1,5 +1,6 @@
 TOP       := ..
 include $(TOP)/rules/common.mk
+include $(TOP)/rules/docker.mk
 ASSET_DIR := $(TOP)/assets
 CUR_DIR   := $(notdir $(CURDIR))
 

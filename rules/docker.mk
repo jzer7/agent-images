@@ -1,14 +1,13 @@
 # ----------------------------------------------------------
-# Purpose:
-#   At runtime, detect tools in the system or fallback to
-#   alternatives (Docker containers, bunx, npx).
-#
-#		It read versions from environment variables or '.tool-versions'.
-#
-#   It does not install the tools permanently. For that, use 'install-tools.sh'.
-#
-# Sets variables:
-#   HADOLINT_CMD
+# docker.mk
+# ----------------------------------------------------------
+
+# ----------------------------------------------------------
+# PRE-FLIGHT CHECK
+# ----------------------------------------------------------
+
+# ----------------------------------------------------------
+# TOOLS
 # ----------------------------------------------------------
 
 -include $(TOP)/.tool-versions
@@ -28,3 +27,13 @@ else ifneq (,$(shell which docker))
 else
   $(warning "No suitable Docker linter found. Please install 'hadolint' or ensure 'docker' is globally available.")
 endif
+
+# ----------------------------------------------------------
+# Variables
+# ----------------------------------------------------------
+
+BUILDX_CACHE_DIR ?= $(TOP)/.cache/buildx
+ifeq ($(origin BUILDX_EXTRA_ARGS),undefined)
+  BUILDX_EXTRA_ARGS = --cache-from=type=local,src=$(BUILDX_CACHE_DIR) --cache-to=type=local,dest=$(BUILDX_CACHE_DIR),mode=max
+endif
+
