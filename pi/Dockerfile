@@ -1,12 +1,13 @@
 ARG BASE_IMAGE=jzer7/agent:base-latest
 FROM ${BASE_IMAGE}
 
-ENV PATH="/root/.local/bin:${PATH}"
+# Cursor AI agent installed from offline/pinned repository installer script
+# hadolint ignore=DL3022
+COPY --from=assets --chmod=+x /pi-install.sh /tmp/pi-install.sh
 
 # Pi
 RUN <<EOT
-    npm install -g --ignore-scripts @earendil-works/pi-coding-agent
-    npm install -g --ignore-scripts skills
+    /tmp/pi-install.sh
 EOT
 
 WORKDIR /workspace
